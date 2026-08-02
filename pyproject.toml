@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=78"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fashion-mnist-pytorch-app"
+version = "1.0.0"
+description = "Fashion-MNIST classifier trained with PyTorch and served with Streamlit"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "torch==2.7.1",
+    "torchvision==0.22.1",
+    "streamlit==1.46.1",
+    "Pillow==11.2.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.4.1"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+

@@ -1,0 +1,29 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      MODEL_PATH: /app/artifacts/fashion_mnist_cnn.pt
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+    restart: unless-stopped
+
+  train:
+    build: .
+    profiles: ["training"]
+    command:
+      - python
+      - train.py
+      - --epochs
+      - "10"
+      - --device
+      - cpu
+      - --data-dir
+      - /app/data
+      - --output
+      - /app/artifacts/fashion_mnist_cnn.pt
+    volumes:
+      - ./artifacts:/app/artifacts
+      - ./data:/app/data
+
